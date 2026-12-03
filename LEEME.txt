@@ -1,0 +1,30 @@
+ROLAS - app sin internet
+========================
+Archivos: index.html (la app), sw.js (guarda la app para usarla sin internet),
+manifest.webmanifest + iconos (para instalarla como app). Deja todo junto en la misma carpeta.
+
+OPCION A - GitHub Pages (la mas facil)
+1. Crea un repositorio en GitHub y sube TODOS estos archivos a la raiz.
+2. Settings > Pages > Branch: main, carpeta /(root) > Save.
+3. Abre la direccion https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/ en Chrome (con internet, una sola vez).
+4. Menu de Chrome (tres puntos) > "Instalar app" o "Agregar a pantalla de inicio".
+5. Listo: desde ese momento abre y funciona sin internet.
+
+OPCION B - Termux (todo en tu telefono, sin internet desde el inicio)
+1. En Termux:  pkg update && pkg install python
+2. Entra a la carpeta donde pusiste los archivos:  cd /ruta/de/rolas
+3. Inicia el servidor:  python -m http.server 8080
+4. En Chrome abre http://localhost:8080 y usa "Instalar app".
+5. Despues de instalada, la app abre sola sin Termux ni internet.
+   (Si no la instalas, tienes que dejar el servidor corriendo.)
+
+OPCION C - Abrir el archivo directo
+Abre index.html desde tu telefono. Funciona sin internet, pero algunos telefonos
+no guardan tus canciones ni ajustes al abrirlo asi. Prefiere A o B.
+
+NOTAS
+- Tus canciones, portadas, letras y ajustes se guardan en el navegador de ese telefono
+  (no se suben a ningun lado). Si borras los datos de Chrome, se pierden.
+- Para actualizar la app: reemplaza index.html y cambia "rolas-v1" por "rolas-v2" en sw.js.
+- La tipografia de los titulos (Unbounded) se descarga la primera vez que hay internet;
+  sin ella se usa otra parecida, todo lo demas funciona igual.
